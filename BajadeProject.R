@@ -62,7 +62,6 @@ Simplex <- function(tableau, isMax = TRUE, eps = 1e-9, maxIter = 10000) {
   } else {
     # Assumes dual-transposed tableau where Z occupies column (cols - 1)
     basicSolution[1, ] <- tableau[rows, -cols]
-    basicSolution[1, cols - 1] <- tableau[rows, cols]
   }
 
   return(list(
@@ -80,5 +79,18 @@ hehe <- matrix(c(
 hehe
 Simplex(hehe, FALSE)
 
+hehe <- matrix(c(1,2,1,1,0,0,2,
+1,1,2,0,1,0,3,
+1,3,1,0,0,1,4,
+-6,-10,-8,0,0,0,0), 4, 7, byrow=TRUE)
+colnames(hehe) <- c("y1", "y2", "y3", "s1", "s2", "s3", "z")
+Simplex(hehe, FALSE )
+
+hehe <- matrix(c(1,-1,1,0,3,
+-1,1,0,1,2,
+-4,-2,0,0,0), 3, 5, byrow=TRUE)
+colnames(hehe) <- c("y1", "y2", "s1", "s2", "z")
+Simplex(hehe, FALSE)
+
 df <- read_csv("data.csv")
-Simplex(df, isMax = TRUE) # or isMax = FALSE
+Simplex(df, isMax = FALSE) # or isMax = FALSE
