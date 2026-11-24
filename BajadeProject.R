@@ -132,10 +132,12 @@ loadGridTableau <- function(coal = TRUE, nat = TRUE, geo = TRUE, hydro = TRUE, o
   if (length(exclude$rows) == 0 && length(exclude$cols) == 0)
     return(tableau)
   else
+  {
+    if (length(exclude$rows) == 0 && length(exclude$cols) != 0)
+      return(tableau[, -exclude$cols])
     return(tableau[-exclude$rows, -exclude$cols])
+  }
 }
 
-# df <- read_csv("data.csv", show_col_types = FALSE)
-wow <- loadGridTableau(geo = FALSE, co2 = 0)
+wow <- loadGridTableau(co2 = 0)
 Simplex(wow, isMax = FALSE) # or isMax = FALSE
-Simplex(loadGridTableau(), isMax = FALSE) # or isMax = FALSE
