@@ -16,6 +16,7 @@ Simplex <- function(tableau, isMax = TRUE, eps = 1e-9, maxIter = 10000) {
   rows <- nrow(tableau)
   iter <- 0
 
+
   # Check only reduced costs (exclude RHS column) with floating-point tolerance
   while (min(tableau[rows, -cols]) < -eps) {
     iter <- iter + 1
@@ -71,26 +72,70 @@ Simplex <- function(tableau, isMax = TRUE, eps = 1e-9, maxIter = 10000) {
   ))
 }
 
-hehe <- matrix(c(
-  1,3,1,0,4,
-  2,1,0,1,5,
-  -10,-12,0,0,0
-), 3, 5, byrow=TRUE)
-hehe
-Simplex(hehe, FALSE)
+loadGridTableau <- function(coal = TRUE, nat = TRUE, geo = TRUE, hydro = TRUE, oil = TRUE, solar = TRUE, wind = TRUE, co2 = 165000)
+{
+  # tableau <- read_csv("data.csv")
+  tableau <- read_csv("data.csv", show_col_types = FALSE)
 
-hehe <- matrix(c(1,2,1,1,0,0,2,
-1,1,2,0,1,0,3,
-1,3,1,0,0,1,4,
--6,-10,-8,0,0,0,0), 4, 7, byrow=TRUE)
-colnames(hehe) <- c("y1", "y2", "y3", "s1", "s2", "s3", "z")
-Simplex(hehe, FALSE )
+  if (is.data.frame(tableau)) {
+    if (!is.numeric(tableau[[1]])) {
+      tableau <- tableau[, -1, drop = FALSE] # drop row-label column if present
+    }
+    tableau <- as.matrix(tableau)
+  }
+  if (!is.numeric(tableau)) {
+    stop("Tableau must contain only numeric values.")
+  }
 
-hehe <- matrix(c(1,-1,1,0,3,
--1,1,0,1,2,
--4,-2,0,0,0), 3, 5, byrow=TRUE)
-colnames(hehe) <- c("y1", "y2", "s1", "s2", "z")
-Simplex(hehe, FALSE)
+  exclude <- list(rows = c(), cols = c())
 
-df <- read_csv("data.csv")
-Simplex(df, isMax = FALSE) # or isMax = FALSE
+  if(co2 == 0)
+    exclude$cols <- c(exclude$cols, 66)
+  else
+    tableau[43, 66] <- co2
+  if(!coal)
+  {
+    exclude$cols <- c(exclude$cols, 7:12, 49:64, 67:72)
+    exclude$rows <- c(exclude$rows, 1:6)
+  }
+  if(!nat)
+  {
+    exclude$cols <- c(exclude$cols, 13:18, 73:78)
+    exclude$rows <- c(exclude$rows, 7:12)
+  }
+  if(!geo)
+  {
+    exclude$cols <- c(exclude$cols, 19:24, 79:84)
+    exclude$rows <- c(exclude$rows, 13:18)
+  }
+  if(!hydro)
+  {
+    exclude$cols <- c(exclude$cols, 25:30, 65, 85:90)
+    exclude$rows <- c(exclude$rows, 19:24)
+  }
+  if(!oil)
+  {
+    exclude$cols <- c(exclude$cols, 31:36, 91:96)
+    exclude$rows <- c(exclude$rows, 25:30)
+  }
+  if(!solar)
+  {
+    exclude$cols <- c(exclude$cols, 37:42, 97:102)
+    exclude$rows <- c(exclude$rows, 31:36)
+  }
+  if(!wind)
+  {
+    exclude$cols <- c(exclude$cols, 43:48, 103:108)
+    exclude$rows <- c(exclude$rows, 37:42)
+  }
+
+  if (length(exclude$rows) == 0 && length(exclude$cols) == 0)
+    return(tableau)
+  else
+    return(tableau[-exclude$rows, -exclude$cols])
+}
+
+# df <- read_csv("data.csv", show_col_types = FALSE)
+wow <- loadGridTableau(geo = FALSE, co2 = 0)
+Simplex(wow, isMax = FALSE) # or isMax = FALSE
+Simplex(loadGridTableau(), isMax = FALSE) # or isMax = FALSE
