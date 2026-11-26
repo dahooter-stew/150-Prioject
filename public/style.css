@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  height: 100vh;
+  max-height: 100vh;
+}
+
+header {
+  background-color: red;
+  padding: 0;
+  margin: 0;
+  height: 5vh;
+  max-height: 5vh;
+}
+
+h1 {
+	padding: 0;
+	margin: 0;
+}
+
+#sitewrap {
+  width: 100%;
+  height: 100vh;
+  padding: 0;
+}
+
+#main {
+  width: 100%;
+  height: 95vh;
+  max-height: 95vh;
+  display: flex;
+  padding: 0;
+}
+
+#sidebar{
+  width: 20%;
+  max-height: 95%;
+  background-color: blue;
+  padding: 0;
+}
+
+#content{
+  width: 80%;
+  background-color: green;
+  overflow-y: scroll;
+}
+
+#plant_groups {
+  height: 65%;
+  max-height: 65%;
+  background-color: pink;
+  padding: 24px;
+  overflow-y: scroll;
+}
+
+#co2 {
+  height: 25%;
+  max-height: 25%;
+  background-color: white;
+}
+
+#solve {
+  height: 10%;
+  max-height: 10%;
+  background-color: red;
+}
+
+.group_container {
+  width: 95%;
+  height: 100px;
+  background-color: gray;
+}
+
+.profile {
+	transition: transform 0.1s ease;
+	cursor: pointer;
+  margin-bottom: 5px;
+}
+.profile_header {
+	background-color: #8c8877;
+	display: flex;
+	align-items: center;
+}
+
+.profile_header .header_square {
+	margin-left: 3%;
+	background-color: #4d493e;
+}
+
+.profile_content {
+	width: 100%;
+	background-color: #353326;
+	padding-block: 20px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.profile_content img {
+	width: 70%;
+	aspect-ratio: 1;
+	border: solid 1px;
+	object-fit: cover;
+}
+
+.profile_name {
+	width: 90%;
+	margin-top: 15px;
+	font-size: 1.5rem;
+	text-align: right;
+}
+
+.profile_name hr {
+	margin-bottom: 7px;
+}
+
