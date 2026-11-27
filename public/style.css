@@ -1,116 +1,695 @@
+:root {
+  --wii-bg: #eef2f5;
+  --wii-panel: #f7f9fb;
+  --wii-border: #cfd9e0;
+  --wii-blue: #29b6f6;
+  --wii-blue-dark: #0288d1;
+  --sage-accent: #52a373;
+  --text-dark: #2c3a47;
+  --text-muted: #687a86;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   height: 100vh;
   max-height: 100vh;
-}
-
-header {
-  background-color: red;
-  padding: 0;
-  margin: 0;
-  height: 5vh;
-  max-height: 5vh;
-}
-
-h1 {
-	padding: 0;
-	margin: 0;
+  overflow: hidden;
+  font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+  color: var(--text-dark);
+  /* Subtle Wii-style horizontal brushed stripes over a very soft sky-gray wash */
+  background-color: var(--wii-bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.55) 0px,
+      rgba(255, 255, 255, 0.55) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, #e7f0f5 0%, #f3f6f8 60%, #e9f2ee 100%);
 }
 
 #sitewrap {
   width: 100%;
   height: 100vh;
-  padding: 0;
-}
-
-#main {
-  width: 100%;
-  height: 95vh;
-  max-height: 95vh;
   display: flex;
-  padding: 0;
+  flex-direction: column;
 }
 
-#sidebar{
-  width: 20%;
-  max-height: 95%;
-  background-color: blue;
-  padding: 0;
+/* ================= HEADER ================= */
+.aero-header {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 2px solid #d5e3ec;
+  z-index: 10;
 }
 
-#content{
-  width: 80%;
-  background-color: green;
-  overflow-y: scroll;
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+.aero-orb-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--wii-blue);
+  box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.18);
+}
+
+.aero-header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  color: #243442;
+}
+
+.header-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef6fa;
+  border: 1px solid #c5dfec;
+  color: var(--wii-blue-dark);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+/* ================= MAIN SPLIT LAYOUT ================= */
+#main {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+/* ================= FIXED LEFT SIDEBAR ================= */
+#sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(248, 250, 252, 0.92);
+  border-right: 2px solid #d6e1e8;
+}
+
+.sidebar-section-title {
+  padding: 12px 14px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #546875;
+}
+
+/* 1. SCROLLABLE PLANT GROUPS (FLAT WII CHANNEL TILES) */
 #plant_groups {
-  height: 65%;
-  max-height: 65%;
-  background-color: pink;
-  padding: 24px;
-  overflow-y: scroll;
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plant-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #ffffff;
+  border: 2px solid #d2dce3;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+  user-select: none;
+}
+
+.plant-card:hover {
+  border-color: #8fd3f4;
+}
+
+.plant-card.selected {
+  border-color: var(--wii-blue);
+  box-shadow: 0 0 0 2px rgba(41, 182, 246, 0.2);
+}
+
+.plant-card-header {
+  padding: 6px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #f1f5f8;
+  border-bottom: 1px solid #dce5ec;
+  color: #364958;
+}
+
+.plant-card.selected .plant-card-header {
+  background: #e1f4fd;
+  color: #0277bd;
+  border-bottom-color: #bae4f9;
+}
+
+.status-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c5d1d9;
+}
+
+.plant-card.selected .status-pip {
+  background: var(--wii-blue);
+}
+
+.plant-card-body {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #ffffff;
+}
+
+.plant-card-body img,
+.plant-art-fallback {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #e2e9ee;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plant-specs {
+  text-align: right;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.plant-specs strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-dark);
+}
+
+/* 2. MIDDLE SPLIT SECTION */
+#middle_controls {
+  border-top: 2px solid #dce5ec;
+  background: #f4f7f9;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bulk_actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dce5ec;
 }
 
 #co2 {
-  height: 25%;
-  max-height: 25%;
-  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
+.co2-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.co2-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #364958;
+  letter-spacing: 0.4px;
+}
+
+.co2-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.co2-input-row input {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd7e0;
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-dark);
+}
+
+.co2-input-row input:focus {
+  outline: none;
+  border-color: var(--wii-blue);
+}
+
+.co2-input-row input:disabled {
+  background: #e9eef2;
+  color: #93a3ae;
+  cursor: not-allowed;
+}
+
+.unit-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Flat Wii-style Pill Toggle Switch */
+.aero-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+
+.aero-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.aero-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  border-radius: 999px;
+  background: #cbd6de;
+  border: 1.5px solid #b8c6d0;
+  transition: 0.18s;
+}
+
+.aero-slider::before {
+  content: "";
+  position: absolute;
+  height: 15px;
+  width: 15px;
+  left: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: 0.18s;
+}
+
+.aero-switch input:checked + .aero-slider {
+  background: var(--wii-blue);
+  border-color: var(--wii-blue-dark);
+}
+
+.aero-switch input:checked + .aero-slider::before {
+  transform: translateX(20px);
+}
+
+/* 3. BOTTOM SECTION: FLAT WII SOLVE BUTTON */
 #solve {
-  height: 10%;
-  max-height: 10%;
-  background-color: red;
+  padding: 10px 14px 14px;
+  background: #f4f7f9;
+  border-top: 1px solid #dce5ec;
 }
 
-.group_container {
-  width: 95%;
-  height: 100px;
-  background-color: gray;
+#solve-btn {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  border: 2px solid var(--wii-blue);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--wii-blue-dark);
+  background: #ffffff;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.profile {
-	transition: transform 0.1s ease;
-	cursor: pointer;
-  margin-bottom: 5px;
-}
-.profile_header {
-	background-color: #8c8877;
-	display: flex;
-	align-items: center;
+#solve-btn .solve-shine {
+  display: none;
 }
 
-.profile_header .header_square {
-	margin-left: 3%;
-	background-color: #4d493e;
+#solve-btn:hover {
+  background: var(--wii-blue);
+  color: #ffffff;
 }
 
-.profile_content {
-	width: 100%;
-	background-color: #353326;
-	padding-block: 20px;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	align-items: center;
+#solve-btn:active {
+  background: var(--wii-blue-dark);
+  border-color: var(--wii-blue-dark);
+  color: #ffffff;
 }
 
-.profile_content img {
-	width: 70%;
-	aspect-ratio: 1;
-	border: solid 1px;
-	object-fit: cover;
+/* Flat Wii Pill Buttons */
+.aero-pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #c6d3dc;
+  background: #ffffff;
+  color: #364958;
+  font-weight: 700;
+  font-size: 0.79rem;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
 }
 
-.profile_name {
-	width: 90%;
-	margin-top: 15px;
-	font-size: 1.5rem;
-	text-align: right;
+.aero-pill-btn:hover {
+  border-color: var(--wii-blue);
+  color: var(--wii-blue-dark);
+  background: #f2faff;
 }
 
-.profile_name hr {
-	margin-bottom: 7px;
+.aero-pill-btn.aqua {
+  border-color: #7ccbf2;
+  background: #eaf7fd;
+  color: #0277bd;
 }
 
+.aero-pill-btn.aqua:hover {
+  background: #d6effb;
+}
+
+.aero-pill-btn.small {
+  padding: 4px 10px;
+  font-size: 0.73rem;
+}
+
+.aero-pill-btn.warn {
+  border-color: #f3b5bd;
+  background: #fdf2f4;
+  color: #9f1239;
+}
+
+.aero-pill-btn.warn:hover {
+  background: #fce4e8;
+}
+
+/* ================= SCROLLING MAIN CONTENT ================= */
+#content {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.glass-card {
+  width: 100%;
+  max-width: 1040px;
+  border-radius: 16px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #d5e1e9;
+  box-shadow: 0 2px 8px rgba(36, 52, 66, 0.05);
+}
+
+.error-card {
+  background: #fef2f2;
+  border-color: #f87171;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #243442;
+}
+
+.sub-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef6fa;
+  border: 1px solid #cce3f0;
+  color: var(--wii-blue-dark);
+}
+
+/* Section 1: LP Setup Box */
+.setup-console {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f5f9fc;
+  border: 1px solid #d4e3ed;
+  color: #2c3e50;
+}
+
+/* Section 2: Status & KPIs */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+.status-bar.optimal {
+  background: #eef9f2;
+  border: 1.5px solid #9ad9b4;
+  color: #1e6b3f;
+}
+
+.status-bar.infeasible {
+  background: #fef2f2;
+  border: 1.5px solid #f5a3a3;
+  color: #a82020;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fbfd;
+  border: 1.5px solid #d8e5ee;
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-size: 1.24rem;
+  color: #1e3242;
+}
+
+.table-heading {
+  margin: 18px 0 8px;
+  font-size: 0.88rem;
+  color: #2c3e50;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1.5px solid #d4e2eb;
+  background: #ffffff;
+}
+
+/* Flat Clean Tables */
+.aero-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.aero-table th {
+  padding: 9px 12px;
+  text-align: right;
+  font-weight: 700;
+  color: #243b4d;
+  background: #e9f3f9;
+  border-bottom: 1.5px solid #c9dfec;
+  white-space: nowrap;
+}
+
+.aero-table th:first-child,
+.aero-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.aero-table td {
+  padding: 8px 12px;
+  text-align: right;
+  border-bottom: 1px solid #edf3f7;
+  font-variant-numeric: tabular-nums;
+}
+
+.aero-table tbody tr:nth-child(even) {
+  background: #f9fbfd;
+}
+
+.aero-table tbody tr:hover {
+  background: #eef7fc;
+}
+
+.badge-ok {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: #eaf7f0;
+  color: #1f6e43;
+  border: 1px solid #a7dfc0;
+}
+
+/* Wii Page Indicator Dots */
+.section-dots {
+  display: flex;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.section-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b8cad6;
+}
+
+.section-dots span:first-child {
+  background: var(--wii-blue);
+}
+
+/* Section 3: Simplex Iterations */
+.iteration-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.aero-select {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #c5d6e2;
+  background: #ffffff;
+  font-weight: 700;
+  color: #243b4d;
+  cursor: pointer;
+}
+
+.aero-select:focus {
+  outline: none;
+  border-color: var(--wii-blue);
+}
+
+.pivot-meta {
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.tableau-scroll-container {
+  width: 100%;
+  max-height: 400px;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1.5px solid #d4e2eb;
+  background: #ffffff;
+}
+
+.tableau-matrix th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-family: "Consolas", monospace;
+  font-size: 0.78rem;
+}
+
+.tableau-matrix td {
+  font-family: "Consolas", monospace;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+}
+
+.tableau-matrix tr.z-row td {
+  background: #f4f8fb;
+  font-weight: 800;
+  border-top: 2px solid #bfd3e0;
+}
+
+/* Subtle Wii Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #edf2f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #c2d1db;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9eb5c4;
+}
