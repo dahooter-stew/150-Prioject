@@ -1,6 +1,6 @@
 library(plumber)
 
-# Automatically set working directory to the folder containing run.R
+#pkill -f "R" Automatically set working directory to the folder containing run.R
 args <- commandArgs(trailingOnly = FALSE)
 file_arg <- grep("^--file=", args, value = TRUE)
 if (length(file_arg) > 0) {
@@ -17,4 +17,5 @@ url <- sprintf("http://127.0.0.1:%d/", port)
 later::later(function() browseURL(url), delay = 0.8)
 
 pr("api.R") |>
+  pr_static("/", ".") |>
   pr_run(host = "127.0.0.1", port = port)
