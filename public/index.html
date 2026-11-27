@@ -4,215 +4,134 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luzon Grid Dispatch & Price Simulator | CMSC 150</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body>
   <div id="sitewrap">
-    <!-- Top Glossy Bar -->
-    <header>
+    <!-- Top Wii-Style Header -->
+    <header class="aero-header">
       <div class="header-left">
-        <div class="aero-orb-icon" aria-hidden="true">⚡</div>
-        <div>
-          <h1>Luzon Grid Dispatch and Price Simulator</h1>
-          <span class="subtitle">WESM Linear Programming &amp; Dual Simplex Engine</span>
-        </div>
+        <span class="aero-orb-dot"></span>
+        <h1>Luzon Grid Dispatch &amp; Price Simulator</h1>
+        <span class="header-badge">WESM // CMSC 150</span>
       </div>
       <div class="header-right">
-        <span class="status-pill" id="header-clock">LUZON GRID • ONLINE</span>
-        <button type="button" class="aero-pill-btn small" id="demo-infeasible-btn" title="Preview Test Case #3 Infeasible State">
-          Preview Infeasible State
-        </button>
+        <span class="demo-label">Mock Preview:</span>
+        <button type="button" class="aero-pill-btn small" onclick="loadMockState('tc1')">Optimal (TC1)</button>
+        <button type="button" class="aero-pill-btn small" onclick="loadMockState('tc2')">CO₂ Cap (TC2)</button>
+        <button type="button" class="aero-pill-btn small warn" onclick="loadMockState('tc3')">Infeasible (TC3)</button>
       </div>
     </header>
 
-    <!-- Main Viewport Split -->
     <div id="main">
-      <!-- Fixed Left Sidebar -->
+      <!-- FIXED LEFT SIDEBAR -->
       <aside id="sidebar">
-        <!-- 1. Top Scrollable Section: Plant Groups -->
-        <div class="sidebar-section-label">
+        <div class="sidebar-section-title">
           <span>PLANT CHANNELS</span>
-          <span id="selected-counter" class="badge">6 / 7 Active</span>
-        </div>
-        <div id="plant_groups">
-          <!-- Populated dynamically by index.js as Wii-Channel style cards -->
+          <span id="selected-count">6 / 7 Active</span>
         </div>
 
-        <!-- 2. Middle Split Section: Clear/Check All + CO2 Cap -->
-        <div id="co2">
-          <div class="co2-top-actions">
-            <button type="button" id="btn-clear" class="aero-pill-btn pink-tint">Clear</button>
-            <button type="button" id="btn-check-all" class="aero-pill-btn aqua-tint">Check All</button>
+        <!-- 1. TOP SCROLLABLE SECTION: WII-STYLE PLANT TILES -->
+        <div id="plant_groups"></div>
+
+        <!-- 2. MIDDLE SPLIT SECTION -->
+        <div id="middle_controls">
+          <div id="bulk_actions">
+            <button type="button" class="aero-pill-btn" onclick="clearAllPlants()">Clear</button>
+            <button type="button" class="aero-pill-btn aqua" onclick="selectAllPlants()">Select All</button>
           </div>
 
-          <div class="wii-divider"></div>
-
-          <div class="co2-bottom-controls">
-            <div class="co2-toggle-row">
-              <label for="co2-toggle" class="co2-title">CO<sub>2</sub> CAP</label>
+          <div id="co2">
+            <div class="co2-header">
+              <label for="co2-toggle" class="co2-title">CO₂ CAP LIMIT</label>
               <label class="aero-switch">
-                <input type="checkbox" id="co2-toggle">
+                <input type="checkbox" id="co2-toggle" onchange="toggleCo2Input()">
                 <span class="aero-slider"></span>
               </label>
             </div>
-            <div class="co2-input-group" id="co2-input-wrapper">
+            <div class="co2-input-row">
               <input type="number" id="co2-limit" value="165000" min="1" step="1000" disabled>
               <span class="unit-tag">t/day</span>
             </div>
           </div>
         </div>
 
-        <!-- 3. Bottom Section: Solve Button -->
+        <!-- 3. BOTTOM SECTION: SOLVE BUTTON -->
         <div id="solve">
-          <button type="button" id="btn-solve" class="aero-solve-btn">
-            <span class="solve-glow"></span>
+          <button type="button" id="solve-btn" onclick="handleSolve()">
             ▶ SOLVE DISPATCH
           </button>
         </div>
       </aside>
 
-      <!-- Right Scrollable Content Area -->
+      <!-- SCROLLING MAIN VIEWPORT -->
       <main id="content">
-        <!-- Validation Alert Banner (Hidden unless invalid input) -->
-        <div id="validation-banner" class="glass-card alert-banner hidden">
-          <span class="alert-icon">⚠️</span>
-          <span id="validation-message">Please select at least one plant group before solving.</span>
-        </div>
+        <div id="validation-banner" class="glass-card error-card hidden"></div>
 
-        <!-- Section 1: Linear Programming Setup -->
+        <!-- SECTION 1: LINEAR PROGRAMMING SETUP -->
         <section class="glass-card setup-card">
           <div class="card-header">
             <h2>Linear Programming Setup</h2>
-            <span class="tag-pill">Dual Minimization Formulation</span>
+            <span class="sub-tag">Dual Simplex Formulation</span>
           </div>
-          <div class="terminal-glass" id="lp-setup-box">
-            <!-- Populated by index.js -->
-          </div>
+          <div class="setup-console" id="lp-setup-box"></div>
         </section>
 
-        <!-- Section 2: Results (Optimal or Infeasible + Constraints) -->
+        <!-- SECTION 2: RESULTS & CONSTRAINTS -->
         <section class="glass-card results-card" id="results-section">
-          <div class="card-header">
-            <div id="solution-status-badge" class="status-badge optimal">
-              ✔ Optimal solution found
-            </div>
-            <span class="tag-pill" id="scenario-label">Test Case #1 Preview</span>
-          </div>
+          <div class="status-bar" id="status-banner"></div>
 
-          <!-- KPI Cards Row -->
           <div class="kpi-grid" id="kpi-grid">
-            <div class="kpi-tile">
+            <div class="kpi-box">
               <span class="kpi-label">Total minimum cost, Z</span>
-              <span class="kpi-value" id="kpi-cost">₱1,149,843,800.00</span>
+              <strong class="kpi-value" id="kpi-cost">₱1,149,843,800.00</strong>
             </div>
-            <div class="kpi-tile">
+            <div class="kpi-box">
               <span class="kpi-label">Number of iterations</span>
-              <span class="kpi-value" id="kpi-iterations">34</span>
+              <strong class="kpi-value" id="kpi-iterations">34</strong>
             </div>
-            <div class="kpi-tile">
-              <span class="kpi-label">Unknowns / constraints</span>
-              <span class="kpi-value" id="kpi-dims">36 / 54</span>
-            </div>
-          </div>
-
-          <!-- Optimal Tables Wrapper (Hidden when Infeasible) -->
-          <div id="optimal-tables-container">
-            <h3 class="table-title">Unknowns x<sub>gt</sub>: output of each plant group per block (MW)</h3>
-            <div class="table-scroll-wrap">
-              <table class="aero-table" id="dispatch-table">
-                <thead>
-                  <tr>
-                    <th>Plant group</th>
-                    <th>B1 <small>(12–4 AM)</small></th>
-                    <th>B2 <small>(4–8 AM)</small></th>
-                    <th>B3 <small>(8 AM–12 NN)</small></th>
-                    <th>B4 <small>(12–4 PM)</small></th>
-                    <th>B5 <small>(4–8 PM)</small></th>
-                    <th>B6 <small>(8 PM–12 MN)</small></th>
-                  </tr>
-                </thead>
-                <tbody id="dispatch-tbody"></tbody>
-              </table>
-            </div>
-
-            <h3 class="table-title">Price of electricity = S<sub>t</sub> / 4 (₱/MWh)</h3>
-            <div class="table-scroll-wrap">
-              <table class="aero-table price-table" id="price-table">
-                <thead>
-                  <tr>
-                    <th>Block</th>
-                    <th>B1</th>
-                    <th>B2</th>
-                    <th>B3</th>
-                    <th>B4</th>
-                    <th>B5</th>
-                    <th>B6</th>
-                  </tr>
-                </thead>
-                <tbody id="price-tbody"></tbody>
-              </table>
-            </div>
-
-            <h3 class="table-title">Constraint Evaluation &amp; Daily Limits</h3>
-            <div class="table-scroll-wrap">
-              <table class="aero-table" id="constraints-table">
-                <thead>
-                  <tr>
-                    <th>Constraint</th>
-                    <th>Rule / Limit</th>
-                    <th>Actual Value</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="constraints-tbody"></tbody>
-              </table>
+            <div class="kpi-box">
+              <span class="kpi-label">Unknowns / Constraints</span>
+              <strong class="kpi-value" id="kpi-dims">36 / 65</strong>
             </div>
           </div>
 
-          <!-- Infeasible State Card (Hidden when Optimal) -->
-          <div id="infeasible-box" class="infeasible-panel hidden">
-            <div class="infeasible-icon">✖</div>
-            <div>
-              <h3>The problem is infeasible.</h3>
-              <p>The selected plant groups cannot satisfy Luzon demand across all six blocks within the active operating and CO<sub>2</sub> constraints (pivot column encountered with no valid positive test ratio).</p>
-              <p class="infeasible-iter-note">Simplex terminated at <strong>Iteration <span id="infeasible-iter-count">37</span></strong>.</p>
+          <div id="optimal-tables-wrapper">
+            <h3 class="table-heading">Unknowns x<sub>gt</sub>: Output of each plant group per block (MW)</h3>
+            <div class="table-scroll">
+              <table class="aero-table" id="dispatch-table"></table>
+            </div>
+
+            <h3 class="table-heading">Price of electricity = S<sub>t</sub> / 4 (₱/MWh)</h3>
+            <div class="table-scroll">
+              <table class="aero-table" id="price-table"></table>
+            </div>
+
+            <h3 class="table-heading">Constraint Verification &amp; Shadow Prices</h3>
+            <div class="table-scroll">
+              <table class="aero-table" id="constraints-table"></table>
             </div>
           </div>
         </section>
 
-        <!-- Wii Page Indicator Dots -->
-        <div class="wii-dots" aria-hidden="true">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
+        <div class="section-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
         </div>
 
-        <!-- Section 3: Simplex Iterations -->
+        <!-- SECTION 3: SIMPLEX ITERATIONS -->
         <section class="glass-card tableau-card">
           <div class="card-header">
             <h2>Simplex Iterations</h2>
-            <div class="iteration-controls">
-              <label for="iteration-select">Iteration</label>
-              <select id="iteration-select" class="aero-select"></select>
+            <div class="iteration-picker">
+              <label for="iteration-select">Iteration:</label>
+              <select id="iteration-select" class="aero-select" onchange="renderSelectedTableau()"></select>
             </div>
           </div>
 
-          <div class="pivot-meta" id="pivot-meta">
-            Pivot column: <strong>S5</strong> &nbsp;|&nbsp; Pivot row: <strong>35</strong> &nbsp;|&nbsp; Pivot element: <strong>1</strong>
-          </div>
+          <div class="pivot-meta" id="pivot-meta"></div>
 
           <div class="tableau-scroll-container">
-            <table class="tableau-table" id="tableau-table">
-              <thead id="tableau-thead"></thead>
-              <tbody id="tableau-tbody"></tbody>
-            </table>
-          </div>
-
-          <div class="basic-solution-bar" id="basic-solution-bar">
-            <!-- Basic solution readout populated by JS -->
+            <table class="aero-table tableau-matrix" id="tableau-table"></table>
           </div>
         </section>
       </main>

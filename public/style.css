@@ -1,10 +1,8 @@
 :root {
   --wii-bg: #eef2f5;
-  --wii-panel: #f7f9fb;
   --wii-border: #cfd9e0;
   --wii-blue: #29b6f6;
   --wii-blue-dark: #0288d1;
-  --sage-accent: #52a373;
   --text-dark: #2c3a47;
   --text-muted: #687a86;
 }
@@ -20,7 +18,6 @@ body {
   overflow: hidden;
   font-family: "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
   color: var(--text-dark);
-  /* Subtle Wii-style horizontal brushed stripes over a very soft sky-gray wash */
   background-color: var(--wii-bg);
   background-image:
     repeating-linear-gradient(
@@ -71,7 +68,6 @@ body {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.1px;
   color: #243442;
 }
 
@@ -112,7 +108,7 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: rgba(248, 250, 252, 0.92);
+  background: rgba(248, 250, 252, 0.94);
   border-right: 2px solid #d6e1e8;
 }
 
@@ -144,7 +140,7 @@ body {
   cursor: pointer;
   background: #ffffff;
   border: 2px solid #d2dce3;
-  transition: border-color 0.14s ease, transform 0.12s ease;
+  transition: border-color 0.14s ease;
   user-select: none;
 }
 
@@ -187,7 +183,7 @@ body {
 }
 
 .plant-card-body {
-  height: 78px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -195,12 +191,10 @@ body {
   background: #ffffff;
 }
 
-.plant-card-body img,
 .plant-art-fallback {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   border-radius: 10px;
-  object-fit: cover;
   border: 1px solid #e2e9ee;
   background: #f8fafc;
   display: flex;
@@ -346,7 +340,6 @@ body {
 }
 
 #solve-btn {
-  position: relative;
   width: 100%;
   height: 42px;
   border: 2px solid var(--wii-blue);
@@ -358,10 +351,6 @@ body {
   color: var(--wii-blue-dark);
   background: #ffffff;
   transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-#solve-btn .solve-shine {
-  display: none;
 }
 
 #solve-btn:hover {
@@ -436,7 +425,7 @@ body {
   max-width: 1040px;
   border-radius: 16px;
   padding: 20px 24px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 2px solid #d5e1e9;
   box-shadow: 0 2px 8px rgba(36, 52, 66, 0.05);
 }
