@@ -8,18 +8,10 @@
 </head>
 <body>
   <div id="sitewrap">
-    <!-- Top Wii-Style Header -->
+    <!-- Top Header -->
     <header class="aero-header">
       <div class="header-left">
-        <span class="aero-orb-dot"></span>
         <h1>Luzon Grid Dispatch &amp; Price Simulator</h1>
-        <span class="header-badge">WESM // CMSC 150</span>
-      </div>
-      <div class="header-right">
-        <span class="demo-label">Mock Preview:</span>
-        <button type="button" class="aero-pill-btn small" onclick="loadMockState('tc1')">Optimal (TC1)</button>
-        <button type="button" class="aero-pill-btn small" onclick="loadMockState('tc2')">CO₂ Cap (TC2)</button>
-        <button type="button" class="aero-pill-btn small warn" onclick="loadMockState('tc3')">Infeasible (TC3)</button>
       </div>
     </header>
 
@@ -27,11 +19,10 @@
       <!-- FIXED LEFT SIDEBAR -->
       <aside id="sidebar">
         <div class="sidebar-section-title">
-          <span>PLANT CHANNELS</span>
-          <span id="selected-count">6 / 7 Active</span>
+          <span id="selected-count">6 / 7</span>
         </div>
 
-        <!-- 1. TOP SCROLLABLE SECTION: WII-STYLE PLANT TILES -->
+        <!-- 1. TOP SCROLLABLE SECTION: PLANT TILES -->
         <div id="plant_groups"></div>
 
         <!-- 2. MIDDLE SPLIT SECTION -->
@@ -43,7 +34,7 @@
 
           <div id="co2">
             <div class="co2-header">
-              <label for="co2-toggle" class="co2-title">CO₂ CAP LIMIT</label>
+              <label for="co2-toggle" class="co2-title">CO2 Cap Limit</label>
               <label class="aero-switch">
                 <input type="checkbox" id="co2-toggle" onchange="toggleCo2Input()">
                 <span class="aero-slider"></span>
@@ -59,7 +50,7 @@
         <!-- 3. BOTTOM SECTION: SOLVE BUTTON -->
         <div id="solve">
           <button type="button" id="solve-btn" onclick="handleSolve()">
-            ▶ SOLVE DISPATCH
+            Solve
           </button>
         </div>
       </aside>
@@ -72,7 +63,6 @@
         <section class="glass-card setup-card">
           <div class="card-header">
             <h2>Linear Programming Setup</h2>
-            <span class="sub-tag">Dual Simplex Formulation</span>
           </div>
           <div class="setup-console" id="lp-setup-box"></div>
         </section>
@@ -113,10 +103,6 @@
             </div>
           </div>
         </section>
-
-        <div class="section-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
 
         <!-- SECTION 3: SIMPLEX ITERATIONS -->
         <section class="glass-card tableau-card">

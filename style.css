@@ -56,41 +56,11 @@ body {
   gap: 10px;
 }
 
-.aero-orb-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--wii-blue);
-  box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.18);
-}
-
 .aero-header h1 {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
   color: #243442;
-}
-
-.header-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: #eef6fa;
-  border: 1px solid #c5dfec;
-  color: var(--wii-blue-dark);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.demo-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-right: 4px;
 }
 
 /* ================= MAIN SPLIT LAYOUT ================= */
@@ -115,15 +85,14 @@ body {
 .sidebar-section-title {
   padding: 12px 14px 6px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: 0.6px;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: #546875;
 }
 
-/* 1. SCROLLABLE PLANT GROUPS (FLAT WII CHANNEL TILES) */
+/* 1. SCROLLABLE PLANT GROUPS */
 #plant_groups {
   flex: 1;
   overflow-y: auto;
@@ -135,22 +104,17 @@ body {
 
 .plant-card {
   position: relative;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
   background: #ffffff;
-  border: 2px solid #d2dce3;
+  border: 2px solid #cbd7e0;
   transition: border-color 0.14s ease;
   user-select: none;
 }
 
 .plant-card:hover {
-  border-color: #8fd3f4;
-}
-
-.plant-card.selected {
-  border-color: var(--wii-blue);
-  box-shadow: 0 0 0 2px rgba(41, 182, 246, 0.2);
+  border-color: #9cb0be;
 }
 
 .plant-card-header {
@@ -161,29 +125,18 @@ body {
   font-size: 0.82rem;
   font-weight: 700;
   background: #f1f5f8;
-  border-bottom: 1px solid #dce5ec;
+  border-bottom: 2px solid #dce5ec;
   color: #364958;
 }
 
 .plant-card.selected .plant-card-header {
-  background: #e1f4fd;
+  background: #e9f5fc;
   color: #0277bd;
-  border-bottom-color: #bae4f9;
-}
-
-.status-pip {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #c5d1d9;
-}
-
-.plant-card.selected .status-pip {
-  background: var(--wii-blue);
+  border-bottom-color: #d0e9f7;
 }
 
 .plant-card-body {
-  height: 76px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -191,15 +144,16 @@ body {
   background: #ffffff;
 }
 
-.plant-art-fallback {
-  width: 50px;
-  height: 50px;
-  border-radius: 10px;
-  border: 1px solid #e2e9ee;
-  background: #f8fafc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.plant-indicator-square {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #cbd5e1;
+  transition: background-color 0.15s ease;
+}
+
+.plant-card.selected .plant-indicator-square {
+  background: var(--wii-blue);
 }
 
 .plant-specs {
@@ -230,7 +184,7 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #dce5ec;
+  border-bottom: 2px solid #dce5ec;
 }
 
 #co2 {
@@ -246,10 +200,9 @@ body {
 }
 
 .co2-title {
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: #364958;
-  letter-spacing: 0.4px;
 }
 
 .co2-input-row {
@@ -262,9 +215,9 @@ body {
   width: 100%;
   padding: 6px 10px;
   border-radius: 8px;
-  border: 1.5px solid #cbd7e0;
+  border: 2px solid #cbd7e0;
   background: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.86rem;
   color: var(--text-dark);
 }
@@ -282,12 +235,12 @@ body {
 
 .unit-tag {
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-/* Flat Wii-style Pill Toggle Switch */
+/* Toggle Switch */
 .aero-switch {
   position: relative;
   display: inline-block;
@@ -307,17 +260,16 @@ body {
   inset: 0;
   border-radius: 999px;
   background: #cbd6de;
-  border: 1.5px solid #b8c6d0;
   transition: 0.18s;
 }
 
 .aero-slider::before {
   content: "";
   position: absolute;
-  height: 15px;
-  width: 15px;
-  left: 2px;
-  bottom: 2px;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
   border-radius: 50%;
   background: #ffffff;
   transition: 0.18s;
@@ -325,87 +277,70 @@ body {
 
 .aero-switch input:checked + .aero-slider {
   background: var(--wii-blue);
-  border-color: var(--wii-blue-dark);
 }
 
 .aero-switch input:checked + .aero-slider::before {
   transform: translateX(20px);
 }
 
-/* 3. BOTTOM SECTION: FLAT WII SOLVE BUTTON */
+/* 3. BOTTOM SECTION: SIMPLE FLAT SOLVE BUTTON */
 #solve {
   padding: 10px 14px 14px;
   background: #f4f7f9;
-  border-top: 1px solid #dce5ec;
+  border-top: 2px solid #dce5ec;
 }
 
 #solve-btn {
   width: 100%;
-  height: 42px;
-  border: 2px solid var(--wii-blue);
-  border-radius: 999px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  color: var(--wii-blue-dark);
-  background: #ffffff;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--wii-blue);
+  transition: background-color 0.14s ease;
 }
 
 #solve-btn:hover {
-  background: var(--wii-blue);
-  color: #ffffff;
+  background: var(--wii-blue-dark);
 }
 
 #solve-btn:active {
-  background: var(--wii-blue-dark);
-  border-color: var(--wii-blue-dark);
-  color: #ffffff;
+  background: #0277bd;
 }
 
-/* Flat Wii Pill Buttons */
+#solve-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Flat Pill Buttons */
 .aero-pill-btn {
   padding: 6px 12px;
-  border-radius: 999px;
-  border: 1.5px solid #c6d3dc;
+  border-radius: 8px;
+  border: 2px solid #cbd6de;
   background: #ffffff;
   color: #364958;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.79rem;
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .aero-pill-btn:hover {
-  border-color: var(--wii-blue);
-  color: var(--wii-blue-dark);
-  background: #f2faff;
+  background: #f1f5f9;
 }
 
 .aero-pill-btn.aqua {
-  border-color: #7ccbf2;
+  border-color: #93d5f6;
   background: #eaf7fd;
   color: #0277bd;
 }
 
 .aero-pill-btn.aqua:hover {
   background: #d6effb;
-}
-
-.aero-pill-btn.small {
-  padding: 4px 10px;
-  font-size: 0.73rem;
-}
-
-.aero-pill-btn.warn {
-  border-color: #f3b5bd;
-  background: #fdf2f4;
-  color: #9f1239;
-}
-
-.aero-pill-btn.warn:hover {
-  background: #fce4e8;
 }
 
 /* ================= SCROLLING MAIN CONTENT ================= */
@@ -423,11 +358,11 @@ body {
 .glass-card {
   width: 100%;
   max-width: 1040px;
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 20px 24px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid #d5e1e9;
-  box-shadow: 0 2px 8px rgba(36, 52, 66, 0.05);
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #cddae3;
+  box-shadow: 0 1px 3px rgba(36, 52, 66, 0.03);
 }
 
 .error-card {
@@ -454,16 +389,6 @@ body {
   color: #243442;
 }
 
-.sub-tag {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #eef6fa;
-  border: 1px solid #cce3f0;
-  color: var(--wii-blue-dark);
-}
-
 /* Section 1: LP Setup Box */
 .setup-console {
   font-family: "Consolas", "Courier New", monospace;
@@ -472,7 +397,7 @@ body {
   padding: 14px 18px;
   border-radius: 10px;
   background: #f5f9fc;
-  border: 1px solid #d4e3ed;
+  border: 2px solid #d4e3ed;
   color: #2c3e50;
 }
 
@@ -490,13 +415,13 @@ body {
 
 .status-bar.optimal {
   background: #eef9f2;
-  border: 1.5px solid #9ad9b4;
+  border: 2px solid #9ad9b4;
   color: #1e6b3f;
 }
 
 .status-bar.infeasible {
   background: #fef2f2;
-  border: 1.5px solid #f5a3a3;
+  border: 2px solid #f5a3a3;
   color: #a82020;
 }
 
@@ -509,9 +434,9 @@ body {
 
 .kpi-box {
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #f8fbfd;
-  border: 1.5px solid #d8e5ee;
+  border: 2px solid #d4e2eb;
 }
 
 .kpi-label {
@@ -537,7 +462,7 @@ body {
   width: 100%;
   overflow-x: auto;
   border-radius: 10px;
-  border: 1.5px solid #d4e2eb;
+  border: 2px solid #d0dfe9;
   background: #ffffff;
 }
 
@@ -554,7 +479,7 @@ body {
   font-weight: 700;
   color: #243b4d;
   background: #e9f3f9;
-  border-bottom: 1.5px solid #c9dfec;
+  border-bottom: 2px solid #c9dfec;
   white-space: nowrap;
 }
 
@@ -567,7 +492,7 @@ body {
 .aero-table td {
   padding: 8px 12px;
   text-align: right;
-  border-bottom: 1px solid #edf3f7;
+  border-bottom: 1.5px solid #e4edf3;
   font-variant-numeric: tabular-nums;
 }
 
@@ -587,25 +512,7 @@ body {
   font-weight: 700;
   background: #eaf7f0;
   color: #1f6e43;
-  border: 1px solid #a7dfc0;
-}
-
-/* Wii Page Indicator Dots */
-.section-dots {
-  display: flex;
-  gap: 10px;
-  padding: 2px 0;
-}
-
-.section-dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #b8cad6;
-}
-
-.section-dots span:first-child {
-  background: var(--wii-blue);
+  border: 1.5px solid #a7dfc0;
 }
 
 /* Section 3: Simplex Iterations */
@@ -619,8 +526,8 @@ body {
 
 .aero-select {
   padding: 5px 12px;
-  border-radius: 999px;
-  border: 1.5px solid #c5d6e2;
+  border-radius: 8px;
+  border: 2px solid #c5d6e2;
   background: #ffffff;
   font-weight: 700;
   color: #243b4d;
@@ -643,7 +550,7 @@ body {
   max-height: 400px;
   overflow: auto;
   border-radius: 10px;
-  border: 1.5px solid #d4e2eb;
+  border: 2px solid #d0dfe9;
   background: #ffffff;
 }
 
@@ -667,7 +574,7 @@ body {
   border-top: 2px solid #bfd3e0;
 }
 
-/* Subtle Wii Scrollbars */
+/* Subtle Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

@@ -1,12 +1,12 @@
 // 1. PLANT GROUP METADATA (Table 1 of CMSC 150 Specs)
 const PLANT_GROUPS = [
-  { id: "Coal", name: "Coal", cap: "7,000 MW", cost: "₱3,800–3,990", color: "#475569", icon: "🏭" },
-  { id: "Natural Gas", name: "Natural Gas", cap: "3,300 MW", cost: "₱6,500–6,825", color: "#0284c7", icon: "🔥" },
-  { id: "Geothermal", name: "Geothermal", cap: "800 MW", cost: "₱1,500–1,575", color: "#ea580c", icon: "🌋" },
-  { id: "Hydro", name: "Hydro", cap: "2,500 MW", cost: "₱300/MWh", color: "#0ea5e9", icon: "💧" },
-  { id: "Oil-based", name: "Oil-based", cap: "1,500 MW", cost: "₱14,000–14,700", color: "#7c3aed", icon: "🛢️" },
-  { id: "Solar", name: "Solar", cap: "2,500 MW", cost: "₱40/MWh", color: "#eab308", icon: "☀️" },
-  { id: "Wind", name: "Wind", cap: "400 MW", cost: "₱60/MWh", color: "#10b981", icon: "🍃" }
+  { id: "Coal", name: "Coal", cap: "7,000 MW", cost: "₱3,800–3,990" },
+  { id: "Natural Gas", name: "Natural Gas", cap: "3,300 MW", cost: "₱6,500–6,825" },
+  { id: "Geothermal", name: "Geothermal", cap: "800 MW", cost: "₱1,500–1,575" },
+  { id: "Hydro", name: "Hydro", cap: "2,500 MW", cost: "₱300/MWh" },
+  { id: "Oil-based", name: "Oil-based", cap: "1,500 MW", cost: "₱14,000–14,700" },
+  { id: "Solar", name: "Solar", cap: "2,500 MW", cost: "₱40/MWh" },
+  { id: "Wind", name: "Wind", cap: "400 MW", cost: "₱60/MWh" }
 ];
 
 // Default selection (Test Case #1: All except Geothermal)
@@ -28,12 +28,9 @@ function renderPlantCards() {
     card.innerHTML = `
       <div class="plant-card-header">
         <span>${plant.name}</span>
-        <span class="status-pip"></span>
       </div>
       <div class="plant-card-body">
-        <div class="plant-art-fallback" style="border-color:${plant.color}40; font-size:1.65rem;">
-          ${plant.icon}
-        </div>
+        <div class="plant-indicator-square"></div>
         <div class="plant-specs">
           <strong>${plant.cap}</strong>
           <span>${plant.cost}</span>
@@ -43,7 +40,7 @@ function renderPlantCards() {
     container.appendChild(card);
   });
 
-  document.getElementById("selected-count").textContent = `${selectedPlants.size} / 7 Active`;
+  document.getElementById("selected-count").textContent = `${selectedPlants.size} / 7`;
 }
 
 function togglePlant(id) {
@@ -84,14 +81,14 @@ async function handleSolve() {
     return;
   }
   if (co2Enabled && (isNaN(co2Val) || co2Val <= 0)) {
-    banner.textContent = "Invalid Input: CO₂ cap must be greater than 0 t/day when enabled.";
+    banner.textContent = "Invalid Input: CO2 cap must be greater than 0 t/day when enabled.";
     banner.classList.remove("hidden");
     return;
   }
 
   banner.classList.add("hidden");
   solveBtn.disabled = true;
-  solveBtn.textContent = "SOLVING...";
+  solveBtn.textContent = "Solving...";
 
   try {
     // Preserve canonical plant ordering expected by solver.R
@@ -123,28 +120,8 @@ async function handleSolve() {
     banner.classList.remove("hidden");
   } finally {
     solveBtn.disabled = false;
-    solveBtn.textContent = "▶ SOLVE DISPATCH";
+    solveBtn.textContent = "Solve";
   }
-}
-
-// Optional preset buttons in header (now trigger real R solves!)
-function loadMockState(key) {
-  if (key === "tc1") {
-    selectedPlants = new Set(["Coal", "Natural Gas", "Hydro", "Oil-based", "Solar", "Wind"]);
-    document.getElementById("co2-toggle").checked = false;
-    document.getElementById("co2-limit").value = 165000;
-  } else if (key === "tc2") {
-    selectedPlants = new Set(["Coal", "Natural Gas", "Geothermal", "Hydro", "Oil-based", "Wind"]);
-    document.getElementById("co2-toggle").checked = true;
-    document.getElementById("co2-limit").value = 180000;
-  } else if (key === "tc3") {
-    selectedPlants = new Set(["Coal", "Natural Gas", "Geothermal", "Hydro", "Oil-based", "Wind"]);
-    document.getElementById("co2-toggle").checked = true;
-    document.getElementById("co2-limit").value = 165000;
-  }
-  toggleCo2Input();
-  renderPlantCards();
-  handleSolve();
 }
 
 // 4. RENDER REAL SOLVER OUTPUTS IN MAIN VIEWPORT
